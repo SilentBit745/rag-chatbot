@@ -1,100 +1,155 @@
 
 # AI Research Assistant
 
-An AI powered research assistant that answers questions about 50+ AI research papers using Gemini, LangChain, ChromaDB and Gradio.
+An AI chatbot that reads research papers and answers questions about them.
 
-## Features
+## What is this project?
 
-- PDF ingestion and document processing
-- Semantic search using Hugging Face embeddings
-- Vector storage with ChromaDB
-- Retrieval-Augmented Generation (RAG)
-- Gemini-powered responses
-- LangChain agent with three custom tools:
-  - Document Search
-  - Web Search
-  - Calculator
-- Conversational memory:
-  - Buffer
-  - Window
-  - Summary
-- Gradio chat interface
-- PDF source citations with page numbers
+This project helps people understand research papers without reading every page.
 
-## Technologies
+You can ask questions in simple English and get answers using AI.
 
-Python, LangChain, Gemini API, ChromaDB, Hugging Face, Sentence Transformers, Gradio.
+It can also search the internet and solve maths problems.
 
-## Setup
+## Why did I build it?
 
-1. Clone the repository:
+Reading many research papers takes time.
 
-   ```bash
-   git clone https://github.com/SilentBit745/rag-chatbot.git
-   cd rag-chatbot
-   ```
+Finding specific information in hundreds of pages can be difficult.
 
-2. Create a virtual environment:
+I built this project to make research easier, faster and simpler.
 
-   ```bash
-   python -m venv .venv
-   ```
+## What can it do?
 
-3. Activate it:
+- **Ask questions:** Chat with your research papers.
+- **Search documents:** Find useful information from PDF files.
+- **Web search:** Find recent information from the internet.
+- **Calculator:** Solve mathematical problems.
+- **Source citations:** See which PDF and page an answer came from.
+- **Chat memory:** Remember conversations using three modes:
+  - Buffer: remembers the full conversation.
+  - Window: remembers recent messages.
+  - Summary: keeps a short summary of older messages.
 
-   Windows:
-   ```powershell
-   .venv\Scripts\activate
-   ```
+## How does it work?
 
-4. Install dependencies:
+1. Download research papers in PDF format.
+2. Extract text from the PDFs.
+3. Split the text into smaller parts.
+4. Convert the text into numerical vectors (embeddings).
+5. Store the vectors in ChromaDB.
+6. Search for relevant information when a user asks a question.
+7. Send the relevant information to Gemini.
+8. Generate an answer with source citations.
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+A LangChain agent chooses the right tool:
+- Document Search
+- Web Search
+- Calculator
 
-5. Create a `.env` file:
+## Technologies Used
 
-   ```text
-   GOOGLE_API_KEY=your_gemini_api_key
-   ```
+- Python
+- LangChain
+- Google Gemini API
+- ChromaDB
+- Hugging Face
+- Sentence Transformers
+- Gradio
+- DuckDuckGo Search
 
-6. Download the research PDFs:
+## Where is it useful?
 
-   ```bash
-   python download_pdfs.py
-   ```
+- Students studying research papers.
+- Researchers looking for specific information.
+- Developers learning about AI and RAG.
+- People who want to understand technical documents.
+- Anyone who wants to search large PDF collections quickly.
 
-7. Index the PDFs:
+## How to Run This Project
 
-   ```bash
-   python src/index_pdfs.py
-   ```
+### 1. Clone the repository
 
-8. Start the application:
+```bash
+git clone https://github.com/SilentBit745/rag-chatbot.git
+cd rag-chatbot
+```
 
-   ```bash
-   python app.py
-   ```
+### 2. Create a virtual environment
 
-9. Open the local Gradio URL shown in the terminal.
+```bash
+python -m venv .venv
+```
+
+### 3. Activate it
+
+Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 4. Install the required libraries
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Add your Gemini API key
+
+Create a file named `.env` in the main project folder.
+
+Add:
+
+```text
+GOOGLE_API_KEY=your_gemini_api_key
+```
+
+### 6. Download PDF research papers
+
+```bash
+python download_pdfs.py
+```
+
+### 7. Create the searchable database
+
+```bash
+python src/index_pdfs.py
+```
+
+### 8. Start the chatbot
+
+```bash
+python app.py
+```
+
+Open the local Gradio URL shown in your terminal.
 
 ## Project Structure
 
 ```text
 rag-chatbot/
+│
 ├── app.py
 ├── download_pdfs.py
 ├── requirements.txt
 ├── README.md
-├── .env
 ├── .gitignore
+│
 ├── docs/
+│   └── Research PDFs
+│
 ├── src/
 │   └── index_pdfs.py
+│
 └── chroma_db/
+    └── Vector Database
 ```
 
-## Security
+## Future Improvements
 
-Never upload your `.env` file or API keys to GitHub.
+- Support more document formats.
+- Improve answer accuracy.
+- Add user login.
+- Deploy the chatbot online.
+- Support larger document collections.
